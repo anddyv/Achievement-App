@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACHIEVEMENT OF Oz– Step Tracker</title>
+
+  <!-- LINK 1: connects the CSS file. Goes in <head>. -->
+  <link rel="stylesheet" href="Achieve.css">
+</head>
+<body>
+  <!-- SIGN UP / LOG IN SCREEN (shown until someone logs in) -->
+  <section class="auth" id="auth">
+    <h1>ACHIEVEMENT OF Oz</h1>
+    <p class="auth-sub">Enter the Tower</p>
+    <div class="tabs">
+      <button type="button" class="tab active" id="tab-login">Log in</button>
+      <button type="button" class="tab" id="tab-signup">Sign up</button>
+    </div>
+    <form id="auth-form" autocomplete="on">
+      <label for="auth-user">Wizard name</label>
+      <input type="text" id="auth-user" autocomplete="username" maxlength="20" required>
+      <label for="auth-pass">Password</label>
+      <input type="password" id="auth-pass" autocomplete="current-password" required>
+      <div id="confirm-box" hidden>
+        <label for="auth-pass2">Confirm password</label>
+        <input type="password" id="auth-pass2" autocomplete="new-password">
+      </div>
+      <p class="error" id="auth-error" role="alert"></p>
+      <button type="submit" id="auth-submit">Log in</button>
+    </form>
+  </section>
+
+  <main class="app" id="app" hidden>
+    <div class="userbar"><span id="user-name"></span><button class="ghost" id="logout-btn">Log out</button></div>
+
+    <!-- RANK: who you are right now -->
+    <header class="rank-card">
+      <p id="today-label"></p>
+      <h1 id="rank-name">Goblin</h1>
+      <p id="rank-sub"></p>
+      <div class="bar"><div class="bar-fill" id="rank-bar"></div></div>
+    </header>
+
+    <!-- LADDER: every rank from Goblin to Archmage (filled by JS) -->
+    <ol class="ladder" id="ladder"></ol>
+
+    <!-- TODAY: mana ring + buttons -->
+    <section class="today">
+      <div class="ring" id="ring">
+        <div class="ring-inner">
+          <span id="today-steps">0</span>
+          <small>of <span id="goal-label">10000</span> mana</small>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="auto-box">
+          <button id="auto-btn">👣 Start auto-counting</button>
+          <p class="auto-status" id="auto-status">Uses your phone's motion sensor. Keep this page open.</p>
+        </div>
+        <label for="step-input">Or add steps by hand</label>
+        <div class="row">
+          <input type="number" id="step-input" min="1" placeholder="e.g. 2500">
+          <button id="add-btn">Cast</button>
+        </div>
+        <div class="row">
+          <button class="ghost" data-add="500">+500</button>
+          <button class="ghost" data-add="1000">+1,000</button>
+          <button class="ghost" data-add="5000">+5,000</button>
+        </div>
+        <div class="row">
+          <input type="number" id="goal-input" min="100" placeholder="Daily goal">
+          <button class="ghost" id="goal-btn">Set goal</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section>
+      <h2>Spellbook of Feats <span id="ach-count"></span></h2>
+      <div class="badges" id="badges"></div>
+    </section>
+
+    <footer><button class="ghost danger" id="reset-btn">Return to Goblin (reset all)</button></footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- LINK 2: connects the JavaScript file. Goes at the END of <body>
+       so the page elements above exist before the script runs. -->
+  <script src="Achieve.js"></script>
+
+  <!-- LINK 3: the automatic step counter. Must come AFTER Achieve.js. -->
+  <script src="StepCounter.js"></script>
+
+  <!-- LINK 4: the login system (talks to server.js). Must come AFTER the two above. -->
+  <script src="Auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "arcane-ascent",
+  "version": "1.0.0",
+  "description": "Wizard-themed step tracker with accounts and automatic step counting",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
